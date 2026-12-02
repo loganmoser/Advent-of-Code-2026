@@ -18,7 +18,6 @@ def main():
 
     # Get the lowest 3 item counts
     lowest_3 = sorted(counts.items(), key = lambda x: x[1])[:3] # sort on the second value of the tuple
-    print(lowest_3)
     lowest_3 = [int(str.strip(x[0])) for x in lowest_3]
     low_result = lowest_3[0]
     for i in range(1,3):

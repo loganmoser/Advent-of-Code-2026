@@ -12,20 +12,20 @@ def main():
     # read program instructions to loop through
     with open(input_path, 'r') as f:
         program = str.strip(f.read())
-    
+
     # generate steps for program long enough to loop through
     path = "roygbv" * 1000
 
-    distance = 1 # track the total distance traveled
+    distance = 0 # track the total distance traveled
     for instruction in program:
-        i = 1 # track index we're currently at this will alos increment the distance
-        while path[i+1] != instruction: # if the current letter doesn't match where we are in the path
+        i = 1 # track index we're currently at this will also increment the distance, start at the next letter
+        while path[i] != instruction: # if the current letter doesn't match where we are in the path
             i += 1
         distance += i
         path = path[i:] # start at the next node in the path
 
     print(distance)
-    
-    
+
+
 if __name__ == "__main__":
     main()
