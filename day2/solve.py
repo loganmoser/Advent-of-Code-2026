@@ -42,16 +42,25 @@ def main():
     current_node = "r"
     length = 0
 
-    for i in range(len(program)):
+    for _ in range(len(program)):
         # Get the next node based on max distance from current node
         # then make sure we have that node still available in our counts
         current_distances = distances.get(current_node)
         new_node, max_distance = max(current_distances.items(), key=lambda x: x[1])
-        # TODO: Find a way to go to the next biggest distance if we've used all of the max nodes
-        break
+        # Find a way to go to the next biggest distance if we've used all of the max nodes
+        # This check will make sure the count i 0 or the max node exists in the counter
+        while program_counts.get(new_node) == 0 or program_counts.get(new_node) is None:
+            for node in distances:
+                distances.get(node).pop(new_node)
+            print(current_distances)
+            new_node, max_distance = max(current_distances.items(), key=lambda x: x[1])
+        
+        program_counts[new_node] -= 1
+        length += max_distance
+        current_node = new_node
 
-
-
+    print(f"Max distance: {length}")
+    print(program_counts)
 
 
 if __name__ == "__main__":
